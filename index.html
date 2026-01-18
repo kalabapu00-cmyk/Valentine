@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body {
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+}
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+#yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+#no {
+    background-color: white;
+    color: #ff4d6d;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+<div class="card" id="question">
+    <h1>Hey You ❤️</h1>
+    <p>I was wondering something…</p>
+    <h2>Will you be my Valentine? 🌹</h2>
+    <button id="yes" onclick="yesClicked()">Yes 💖</button>
+    <button id="no" onmouseover="moveButton()">No 🙈</button>
+</div>
+
+<script>
+function yesClicked() {
+    document.body.innerHTML = `
+    <div class="card">
+        <h1>You said YES 💕</h1>
+        <p>And that just made my whole world brighter.</p>
+        <p>I can’t wait to make memories with you.</p>
+        <h2>Happy Valentine’s, my love ❤️</h2>
+    </div>`;
+}
+
+function moveButton() {
+    const noBtn = document.getElementById("no");
+    noBtn.style.top = Math.random() * 80 + "vh";
+    noBtn.style.left = Math.random() * 80 + "vw";
+}
+</script>
+</body>
+</html>
